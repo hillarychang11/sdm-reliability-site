@@ -3,99 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#102c36">
-  <meta name="description" content="A Berkeley capstone study of SDM, confidence, and distance methods for selective image classification. Explore calibration, coverage, and robustness results.">
-  <meta property="og:title" content="When should a classifier abstain? | SDM Reliability">
-  <meta property="og:description" content="High accuracy does not always translate into useful selective coverage. Explore our image-classification reliability study.">
+  <meta name="description" content="SDM, confidence, and distance baselines for selective image classification. Fall 2026 capstone by Ethan Chen, Hillary Chang, and Peter Le.">
+  <meta property="og:title" content="Selective Reliability in Image Classification">
+  <meta property="og:description" content="Evaluating SDM against confidence and distance baselines. UC Berkeley, Fall 2026.">
   <meta property="og:type" content="website">
-  <title>Selective Reliability | SDM Capstone</title>
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <title>Selective Reliability in Image Classification</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="site-header">
-    <a class="wordmark" href="./" aria-label="SDM Reliability home"><span class="brand-mark" aria-hidden="true">s<span>·</span></span> SDM <span class="wordmark-light">/ Reliability</span></a>
-    <nav aria-label="Main navigation"><a href="#findings">Findings</a><a href="#comparison">Baselines</a><a href="#resources">Resources</a><a class="nav-report" href="report.html">Read the report</a></nav>
-  </header>
-  <main id="main">
-    <section class="hero section-wrap">
-      <div class="hero-copy">
-        <p class="eyebrow">UC Berkeley · Fall 2026 Capstone</p>
-        <h1>When should a<br>classifier <em>abstain?</em></h1>
-        <p class="hero-description">A correct prediction and a reliable prediction are not the same thing. We studied when SDM can accept image classifications—and why it often holds back.</p>
-        <div class="button-row"><a class="button button-dark" href="#findings">Explore the findings</a><a class="button button-outline" href="report.html">Read the full report</a></div>
-        <p class="byline">Ethan Chen <span>·</span> Hillary Chang <span>·</span> Peter Le</p>
-      </div>
-      <aside class="hero-exhibit" aria-labelledby="snapshot-title">
-        <div class="exhibit-topline"><span>RESEARCH SNAPSHOT</span><span>α ≥ 0.95</span></div>
-        <h2 id="snapshot-title">More classes.<br>Fewer qualifying configurations.</h2>
-        <div class="cohort-row"><div><strong>3 classes</strong><span>10 of 10</span></div><div class="cohort-dots" aria-label="10 of 10 configurations admitted examples"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        <div class="cohort-row"><div><strong>5 classes</strong><span>7 of 10</span></div><div class="cohort-dots" aria-label="7 of 10 configurations admitted examples"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div>
-        <div class="cohort-row"><div><strong>10 classes</strong><span>1 of 10</span></div><div class="cohort-dots" aria-label="1 of 10 configurations admitted examples"><i></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i><i class="empty"></i></div></div>
-        <p class="exhibit-footnote">Each mark is one class selection using a fixed SDM training seed. Filled marks indicate nonzero test admission. These are selected tasks, not independent backbone runs.</p>
-      </aside>
-    </section>
+  <main id="main" class="project-page">
+    <header class="project-header">
+      <p class="course">UC Berkeley · Fall 2026 Capstone</p>
+      <h1>Selective Reliability in Image Classification</h1>
+      <p class="subtitle">Evaluating SDM Against Confidence and Distance Baselines</p>
+      <p class="authors">Ethan Chen · Hillary Chang · Peter Le</p>
+      <p class="project-links"><a href="report.html">Report</a><a href="assets/final-report.pdf">PDF</a><a href="https://github.com/hillarychang11/sdm-cifar100-reliability">Code</a></p>
+      <p class="intro">We compared Similarity-Distance-Magnitude (SDM) with confidence and distance baselines on CIFAR-100, corrupted images, and out-of-distribution inputs. SDM selected highly accurate predictions, but often rejected many correct ones. We examined how coverage—the fraction of inputs accepted—changes with the classes selected and the strength of corruption.</p>
+    </header>
 
-    <section class="context-band">
-      <div class="section-wrap context-inner"><p class="eyebrow">The question behind the numbers</p><p>Can a reliability method reduce accepted errors <em>without deferring most predictions?</em> We compared Similarity-Distance-Magnitude (SDM) with four simpler confidence and distance scores.</p></div>
-    </section>
-
-    <section class="section-wrap foundations" aria-labelledby="foundations-title">
-      <div class="section-heading compact"><p class="eyebrow">How to read the results</p><h2 id="foundations-title">Accuracy tells only part of the story.</h2></div>
-      <div class="definition-grid">
-        <article><span class="definition-symbol" aria-hidden="true">✓</span><h3>Classification accuracy</h3><p>How often the predicted label is correct across <strong>all inputs</strong>.</p></article>
-        <article><span class="definition-symbol" aria-hidden="true">◉</span><h3>Coverage</h3><p>The share of inputs for which the method <strong>accepts a prediction</strong>.</p></article>
-        <article><span class="definition-symbol" aria-hidden="true">◎</span><h3>Accepted accuracy</h3><p>How often the label is correct <strong>among accepted predictions</strong>. Undefined when none are accepted.</p></article>
-      </div>
-      <p class="quiet-note">SDM alpha (α) specifies a minimum calibrated-region requirement. It is different from a coverage target or an observed test accuracy.</p>
-    </section>
-
-    <section id="findings" class="findings">
-      <div class="section-wrap">
-        <div class="section-heading"><p class="eyebrow">What we found</p><h2>Reliable subsets.<br><em>Uneven coverage.</em></h2><p>Three findings explain the gap between making correct predictions and having enough calibration evidence to accept them.</p></div>
-
-        <article class="finding-block" aria-labelledby="class-title">
-          <div class="finding-intro"><span class="section-tag">Class count &amp; composition</span><h3 id="class-title">Coverage fell much faster<br>than accuracy.</h3><p>Across 39 randomized class configurations, mean accuracy declined only modestly as tasks grew. High-alpha admission was much less stable—and varied with which classes were selected.</p></div>
+    <section id="findings" class="result-section">
+      <h2>Class selection and coverage</h2>
+      <p>Across 39 class configurations, coverage declined more sharply than accuracy. At α ≥ 0.95, all ten three-class configurations admitted examples, compared with one of ten ten-class configurations. The class selections and fitted models change between tasks.</p>
           <div class="interactive-exhibit">
-            <div class="chart-header"><div><h4>Test coverage across class selections</h4><p>Each point is a configuration. Horizontal marks show means.</p></div><fieldset class="alpha-control"><legend>Minimum alpha</legend><div class="segmented-control"><button type="button" data-alpha="0.55" aria-pressed="false">0.55</button><button type="button" data-alpha="0.6" aria-pressed="false">0.60</button><button type="button" data-alpha="0.8" aria-pressed="false">0.80</button><button type="button" data-alpha="0.95" aria-pressed="true">0.95</button></div></fieldset></div>
-            <div id="class-chart" class="chart-host"><p>Loading saved results. The complete data are also available in the table below.</p></div>
+            <div class="chart-header"><p>Each point is one class selection; horizontal marks show means.</p><fieldset class="alpha-control"><legend>Minimum alpha</legend><div class="segmented-control"><button type="button" data-alpha="0.55" aria-pressed="false">0.55</button><button type="button" data-alpha="0.6" aria-pressed="false">0.60</button><button type="button" data-alpha="0.8" aria-pressed="false">0.80</button><button type="button" data-alpha="0.95" aria-pressed="true">0.95</button></div></fieldset></div>
+            <div id="class-chart" class="chart-host"><p>The summary table below contains the primary results.</p></div>
             <div class="chart-key"><span><i class="key-point"></i>Class configuration</span><span><i class="key-line"></i>Mean coverage, including zero admission</span></div>
             <p id="chart-summary" class="chart-summary" aria-live="polite">At α ≥ 0.95, mean coverage was 57.8% for three classes and 4.6% for ten classes.</p>
-            <details class="data-details"><summary>View exact summary values</summary><div class="table-scroll"><table id="coverage-table"><caption>Class-selection results at α ≥ 0.95</caption><thead><tr><th scope="col">Classes</th><th scope="col">Configurations admitting examples</th><th scope="col">Mean coverage</th></tr></thead><tbody><tr><th scope="row">2</th><td>3/3</td><td>72.17%</td></tr><tr><th scope="row">3</th><td>10/10</td><td>57.80%</td></tr><tr><th scope="row">4</th><td>2/3</td><td>33.50%</td></tr><tr><th scope="row">5</th><td>7/10</td><td>37.72%</td></tr><tr><th scope="row">10</th><td>1/10</td><td>4.62%</td></tr><tr><th scope="row">25</th><td>0/3</td><td>0%</td></tr></tbody></table></div></details>
+            <details class="data-details"><summary>Summary table</summary><div class="table-scroll"><table id="coverage-table"><caption>Class-selection results at α ≥ 0.95</caption><thead><tr><th scope="col">Classes</th><th scope="col">Configurations admitting examples</th><th scope="col">Mean coverage</th></tr></thead><tbody><tr><th scope="row">2</th><td>3/3</td><td>72.17%</td></tr><tr><th scope="row">3</th><td>10/10</td><td>57.80%</td></tr><tr><th scope="row">4</th><td>2/3</td><td>33.50%</td></tr><tr><th scope="row">5</th><td>7/10</td><td>37.72%</td></tr><tr><th scope="row">10</th><td>1/10</td><td>4.62%</td></tr><tr><th scope="row">25</th><td>0/3</td><td>0%</td></tr></tbody></table></div></details>
             <noscript><p>The alpha selector requires JavaScript. The table above shows the primary α ≥ 0.95 results.</p></noscript>
           </div>
-          <div class="finding-bottom"><p><strong>From three to ten classes:</strong> mean accuracy changed from 99.07% to 97.45%; mean coverage at α ≥ 0.95 changed from 57.80% to 4.62%. Class count and class composition change together, so this does not isolate a causal effect of class count.</p><a class="text-link" href="assets/class_selection_variability.png" target="_blank" rel="noopener">View original figure</a></div>
-        </article>
 
-        <article class="finding-block split-finding" aria-labelledby="stability-title">
-          <div class="finding-intro"><span class="section-tag">Calibration stability</span><h3 id="stability-title">Replacing one class<br>changed the outcome.</h3><p>We compared two five-class tasks across ten SDM training seeds, keeping four classes shared. Replacing <strong>bowl with otter</strong> changed high-alpha region fitting from zero of ten runs to ten of ten.</p><dl class="paired-numbers"><div><dt>With bowl</dt><dd>0<span>/10</span></dd></div><div><dt>With otter</dt><dd>10<span>/10</span></dd></div></dl><p class="quiet-note">Runs reaching α ≥ 0.95. Both tasks still had five classes. Mean test accuracy was 98.10% and 98.96%, respectively.</p></div>
-          <figure class="evidence-figure"><a href="assets/calibration_stability_10seeds.png" target="_blank" rel="noopener" aria-label="Open calibration stability figure at full size"><img src="assets/calibration_stability_10seeds.png" alt="Three panels show maximum fitted alpha, class-specific support, and sensitivity to deleting one calibration example across ten training seeds." loading="lazy" width="4220" height="1240"></a><figcaption>In all six bowl runs that formed a lower-alpha region, deleting the strongest bowl calibration example eliminated that region. The classifier was not retrained. <a href="assets/calibration_stability_10seeds.png" target="_blank" rel="noopener">Open full-size figure</a></figcaption></figure>
-        </article>
-
-        <div class="support-callout"><div><p class="eyebrow">The least-supported class matters</p><h3>High accuracy can coexist<br>with insufficient support.</h3></div><div><p><strong>31 of 31</strong> configurations with positive support in every class formed some calibrated region. <strong>None of the eight</strong> configurations containing a zero-support class did.</p><p class="quiet-note">Support here means eligible calibration examples with true-class SDM probability ≥ 0.51. This diagnostic reflects the SDK’s construction requirements; it is not an independent causal test or a guarantee of α ≥ 0.95 feasibility.</p></div></div>
-
-        <article class="finding-block" aria-labelledby="corruption-title">
-          <div class="finding-intro"><span class="section-tag">Distribution shift</span><h3 id="corruption-title">An accurate accepted subset<br>can still be very small.</h3><p>For the original seed-2028 ten-class model, increasing corruption generally reduced admission. At severity-5 Gaussian noise and α ≥ 0.55, SDM accepted only 52 of 1,000 images.</p></div>
-          <div class="corruption-metrics"><div><strong>60.2<span>%</span></strong><span>Overall accuracy</span></div><div><strong>98.1<span>%</span></strong><span>Accepted accuracy · 51/52 correct</span></div><div><strong>5.2<span>%</span></strong><span>Coverage · 52/1,000 accepted</span></div></div>
-          <figure class="evidence-figure full-figure"><a href="assets/severity_tradeoff_presentation.png" target="_blank" rel="noopener" aria-label="Open corruption accuracy and coverage figure at full size"><img src="assets/severity_tradeoff_presentation.png" alt="For Gaussian noise, JPEG compression, and motion blur across five severities, accepted accuracy stays high while the share of accepted images declines." loading="lazy" width="3800" height="2160"></a><figcaption>Top: accepted accuracy, with a black dashed line for overall accuracy without abstention. Bottom: coverage. Thresholds were fitted on clean calibration data and held fixed. This is native SDM evaluation on one ten-class task, separate from the two-seed full-100-class baseline study. <a href="assets/severity_tradeoff_presentation.png" target="_blank" rel="noopener">Open full-size figure</a></figcaption></figure>
-        </article>
-      </div>
+      <p class="source-line"><a href="assets/class_selection_variability.png">Original figure</a> · <a href="assets/random_summary.csv">Data</a></p>
     </section>
 
-    <section id="comparison" class="section-wrap comparison-section">
-      <div class="section-heading"><p class="eyebrow">Compared with simpler methods</p><h2>No single score<br><em>won everywhere.</em></h2><p>We compared SDM with maximum softmax probability (MSP), temperature-scaled MSP, negative entropy, and nearest-class-centroid distance.</p></div>
-      <div class="comparison-grid"><article><span class="section-tag">Aligned ten-class comparison · seed 2028</span><h3>The operating point changes the comparison.</h3><p>With ConvNeXt predictions fixed and counts matched to SDM α ≥ 0.55, SDM accepted fewer errors than MSP under Gaussian noise and JPEG compression. Centroid distance matched those counts. Under motion blur, probability-based methods accepted fewer errors.</p><p>SDM and centroid distance both rejected all 4,000 sampled OOD images at approximately 64% clean-test coverage. Negative entropy had stronger continuous OOD ranking.</p><p class="quiet-note">Corruption error counts below pool severities 1, 3, and 5. Source images recur across severities; counts are descriptive, not independent observations.</p><div class="table-scroll"><table><caption>Accepted errors at matched admission counts</caption><thead><tr><th scope="col">Selector</th><th scope="col">Gaussian</th><th scope="col">JPEG</th><th scope="col">Motion blur</th></tr></thead><tbody><tr class="highlight-row"><th scope="row">SDM</th><td>3</td><td>3</td><td>22</td></tr><tr><th scope="row">MSP</th><td>11</td><td>6</td><td>12</td></tr><tr><th scope="row">Temp. MSP</th><td>11</td><td>5</td><td>12</td></tr><tr><th scope="row">Neg. entropy</th><td>12</td><td>8</td><td>12</td></tr><tr><th scope="row">Centroid</th><td>3</td><td>3</td><td>26</td></tr></tbody><tfoot><tr><th scope="row">Admissions per method</th><td>458</td><td>794</td><td>1,052</td></tr></tfoot></table></div></article>
-      <article class="baseline-panel"><span class="section-tag">Independent 100-class baselines · two seeds</span><h3>Strong OOD ranking does not imply the best error ranking.</h3><p>Clean ConvNeXt accuracy was <strong>93.36% and 93.65%</strong>. Centroid distance ranked SVHN inputs most effectively among the four baseline scores, while MSP had the lowest clean AURC and negative entropy the lowest average corruption AURC in both seeds.</p><div class="table-scroll"><table><caption>Mean SVHN discrimination across two seeds</caption><thead><tr><th scope="col">Score</th><th scope="col">AUROC ↑</th><th scope="col">FPR95 ↓</th></tr></thead><tbody><tr><th scope="row">MSP</th><td>0.9521</td><td>31.95%</td></tr><tr class="highlight-row"><th scope="row">Centroid</th><td>0.9805</td><td>10.74%</td></tr></tbody></table></div><p class="quiet-note">In-distribution inputs are positive. FPR95 is OOD acceptance at an ROC operating point retaining at least 95% of ID inputs. This is a different checkpoint, task, and OOD sample from the ten-class comparison. Numerical results are not pooled.</p><p class="baseline-emphasis">All 120 corrupted evaluations at thresholds fitted to a 95% empirical accepted-accuracy target fell below that target.</p></article></div>
+    <section class="result-section">
+      <h2>Calibration depends on which classes are included</h2>
+      <p>Replacing bowl with otter in a five-class task changed calibration at α ≥ 0.95 from 0/10 to 10/10 training runs. Mean test accuracy was 98.10% and 98.96%, respectively.</p>
+      <figure><a href="assets/calibration_stability_10seeds.png"><img src="assets/calibration_stability_10seeds.png" alt="Calibration results across ten training seeds for two five-class tasks, replacing bowl with otter." loading="lazy" width="4224" height="1243"></a><figcaption>Four classes, data splits, and ConvNeXt embeddings were shared. In the six bowl runs that formed a lower-alpha region, removing the strongest bowl calibration example eliminated that region.</figcaption></figure>
     </section>
 
-    <section class="method-section"><div class="section-wrap"><div class="section-heading compact"><p class="eyebrow">Experimental scope</p><h2>Two settings.<br>Different questions.</h2></div><div class="method-grid"><article><h3>Full-100-class baseline study</h3><p>Two ImageNet-22k-pretrained ConvNeXt-Base models fine-tuned on CIFAR-100. Temperature fitting and threshold selection use disjoint calibration halves. Clean-derived policies remain fixed under shift.</p></article><article><h3>SDM comparisons &amp; diagnostics</h3><p>A separate frozen ConvNeXt representation; an aligned ten-class five-method comparison; 39 randomized class configurations; and two fixed five-class tasks across ten training seeds.</p></article><article><h3>Inputs &amp; evaluation</h3><p>Clean CIFAR-100, three CIFAR-100-C corruption families at five severities, and SVHN / CIFAR-10 OOD samples. SDM SDK version 0.4.8.</p></article></div></div></section>
+    <section class="result-section">
+      <h2>Corruption reduces coverage</h2>
+      <p>Under severity-5 Gaussian noise, the original ten-class model had 60.2% overall accuracy. At α ≥ 0.55, it accepted 52 of 1,000 images with one error: 98.1% accepted accuracy at 5.2% coverage.</p>
+      <figure><a href="assets/severity_tradeoff_presentation.png"><img src="assets/severity_tradeoff_presentation.png" alt="Accepted accuracy and coverage across five severities of Gaussian noise, JPEG compression, and motion blur." loading="lazy" width="3814" height="2170"></a><figcaption>Native SDM predictions, selection seed 2028. Policies were fitted on clean calibration data and held fixed. Top: accepted accuracy and overall accuracy without abstention (dashed black). Bottom: coverage. <a href="assets/severity_1to5_all_alpha_metrics.csv">Data</a></figcaption></figure>
+    </section>
 
-    <section class="section-wrap next-section"><div class="section-heading compact"><p class="eyebrow">What remains open</p><h2>Improving coverage<br>requires another experiment.</h2></div><div class="next-grid"><div><h3>Directions to test</h3><ul class="plain-list"><li>Class-specific <strong>similarity cutoffs</strong>, distinct from SDM’s existing class-specific probability thresholds.</li><li>Alternative distance aggregation and calibration sampling.</li><li>Hierarchical calibration and reliability-aware representations.</li></ul><p class="quiet-note">These interventions have not been validated by this study.</p></div><div><h3>Limits of the evidence</h3><p>Subsets, training seeds, and corruption severities reuse examples. The studies do not establish causality or a universally best method. Zero observed accepted errors does not guarantee error-free future predictions.</p><p>Further tests need held-out evaluation, independent checkpoints, and careful control of class composition and calibration data.</p></div></div></section>
-
-    <section id="resources" class="resources-section"><div class="section-wrap"><div class="section-heading compact"><p class="eyebrow">Read, inspect, reproduce</p><h2>The evidence behind the page.</h2></div><div class="resource-grid"><a class="resource-item" href="report.html"><span>Full report</span><h3>Methods, findings &amp; limitations</h3><p>Read online, with tables and source links.</p></a><a class="resource-item" href="assets/final-report.pdf"><span>Download PDF</span><h3>Save the research report</h3><p>The complete report in a shareable format.</p></a><a class="resource-item" href="assets/random_summary.csv" download><span>Download data</span><h3>Class-selection summary</h3><p>Exact coverage and accuracy values across alpha levels.</p></a></div><details class="data-details resource-details"><summary>Additional results and research files</summary><ul class="resource-list"><li><a href="assets/class_selection_variability.png">Original class-selection figure</a></li><li><a href="assets/per_class_alpha_grouped_bars.png">Expanded per-class admission figure</a></li><li><a href="assets/weakest_class_support_scaling.png">Weakest-class calibration support</a></li><li><a href="assets/severity_1to5_all_alpha_metrics.csv" download>Native SDM corruption metrics (CSV)</a></li><li><a href="assets/baseline_ood_metrics.csv" download>Two-seed baseline OOD metrics (CSV)</a></li><li><a href="assets/presentation.pdf">Presentation draft shared December 4 (PDF)</a> — the report clarifies experiment labels and captions.</li><li><a href="https://github.com/hillarychang11/sdm-cifar100-reliability">Research repository</a> — GitHub access may be required.</li><li><a href="https://github.com/hillarychang11/sdm-reliability-site">Website source</a></li></ul></details></div></section>
+    <section id="comparison" class="result-section">
+      <h2>Comparison with baselines</h2>
+      <p>At matched coverage defined by SDM α ≥ 0.55, SDM accepted fewer errors than MSP under Gaussian noise and JPEG compression; centroid distance matched those counts. Confidence methods accepted fewer errors under motion blur. The comparison uses fixed ConvNeXt predictions and pools severities 1, 3, and 5.</p>
+      <p>In the separate two-seed, full-100-class study, clean accuracy was 93.36% and 93.65%. Centroid distance had the strongest SVHN detection, while MSP ranked clean classification errors best. These studies use different checkpoints and tasks.</p>
+      <p>We did not find a consistent advantage for SDM over simpler methods. Class-specific similarity cutoffs and alternative calibration rules remain proposals to test.</p>
+    </section>
+    <footer id="resources" class="project-footer"><a href="report.html">Full report and references</a><a href="assets/per_class_alpha_grouped_bars.png">Per-class acceptance</a><a href="https://github.com/hillarychang11/sdm-reliability-site">Website source</a></footer>
   </main>
-  <footer class="site-footer section-wrap"><div><a class="wordmark" href="./">SDM <span class="wordmark-light">/ Reliability</span></a><p>Ethan Chen · Hillary Chang · Peter Le</p></div><p>Fall 2026 Capstone<br>Image classification · Selective prediction</p><a href="#main">Back to top</a></footer>
 </body>
 </html>

@@ -8,15 +8,15 @@
 </head>
 <body>
   <a class="skip-link" href="#report">Skip to report</a>
-  <header class="site-header"><a class="wordmark" href="./"><span class="brand-mark" aria-hidden="true">s<span>·</span></span> SDM <span class="wordmark-light">/ Reliability</span></a><nav aria-label="Main navigation"><a href="./#findings">Findings</a><a href="./#resources">Resources</a><a class="nav-report" href="assets/final-report.pdf">Download PDF</a></nav></header>
+  <header class="report-header"><a href="./">Project overview</a><a href="assets/final-report.pdf">Download PDF</a></header>
   <main class="report-layout section-wrap" id="report">
     <aside class="report-nav" aria-label="Report contents"><p class="eyebrow">In this report</p><a href="#abstract">Abstract</a><a href="#introduction">Introduction</a><a href="#design">Experimental design</a><a href="#baseline-results">Baseline results</a><a href="#calibration">Calibration &amp; coverage</a><a href="#alpha">Alpha requirements</a><a href="#corruption">SDM under corruption</a><a href="#future">Support &amp; future work</a><a href="#discussion">Discussion</a><a href="#conclusion">Conclusion</a><a href="#references">References &amp; sources</a></aside>
     <article class="report-body">
-      <p class="eyebrow">Final report · Fall 2026 Capstone</p>
+      <p class="course">Fall 2026 Capstone</p>
       <h1>Selective Reliability in Image Classification</h1>
       <p class="report-subtitle">Evaluating SDM Against Confidence and Distance Baselines</p>
       <p class="report-meta">Ethan Chen · Hillary Chang · Peter Le<br>December 4, 2026</p>
-      <div class="button-row"><a class="button button-dark" href="assets/final-report.pdf">Download report PDF</a><a class="button button-outline" href="./">Return to project overview</a></div>
+
 
       <section id="abstract"><h2>Abstract</h2>
         <p>We evaluated Similarity-Distance-Magnitude (SDM) against confidence and distance baselines for selective image classification on clean, corrupted, and out-of-distribution inputs. Two complementary studies examined full-100-class ConvNeXt baselines and SDM using a separate frozen ConvNeXt representation. SDM identified highly accurate subsets of predictions but did not consistently outperform simpler methods. An expanded study of 39 class configurations showed that high-alpha coverage declined much faster than classification accuracy and varied substantially with class selection. At α ≥ 0.95, all ten three-class configurations admitted examples, compared with one of ten ten-class configurations. Calibration diagnostics linked region-construction failures to insufficient support in individual classes, including some with high classification accuracy. These results show that reliable selection depends on more than predictive accuracy and support evaluating coverage, accepted errors, and class-level behavior together.</p>
@@ -95,6 +95,6 @@
       </section>
     </article>
   </main>
-  <footer class="site-footer section-wrap"><div><a class="wordmark" href="./">SDM <span class="wordmark-light">/ Reliability</span></a><p>Ethan Chen · Hillary Chang · Peter Le</p></div><a href="#report">Back to report top</a></footer>
+
 </body>
 </html>
