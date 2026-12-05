@@ -1,6 +1,6 @@
 # Selective Reliability in Image Classification
 
-Project website for the Fall 2026 capstone by Ethan Chen, Hillary Chang, and Peter Le. The site summarizes SDM calibration, class-selection, corruption, and confidence-baseline experiments, with an updated report and selected saved results.
+Project website for the Fall 2026 capstone by Hillary Chang, Ethan Chen, and Peter Le. The site summarizes SDM calibration, class-selection, corruption, and confidence-baseline experiments, with an updated report and selected saved results.
 
 ## Files
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SDM, confidence, and distance baselines for selective image classification. Fall 2026 capstone by Ethan Chen, Hillary Chang, and Peter Le.">
+  <meta name="description" content="SDM, confidence, and distance baselines for selective image classification. Fall 2026 capstone by Hillary Chang, Ethan Chen, and Peter Le.">
   <meta property="og:title" content="Selective Reliability in Image Classification">
   <meta property="og:description" content="Evaluating SDM against confidence and distance baselines. UC Berkeley, Fall 2026.">
   <meta property="og:type" content="website">
@@ -17,8 +17,7 @@
     <header class="project-header">
       <h1>Selective Reliability in Image Classification</h1>
       <p class="subtitle">Evaluating SDM Against Confidence and Distance Baselines</p>
-      <p class="authors">Ethan Chen · Hillary Chang · Peter Le</p>
-      <p class="project-links"><a href="#full-report">Report</a><a href="assets/final-report.pdf">PDF</a><a href="https://github.com/hillarychang11/sdm-cifar100-reliability">Code</a></p>
+      <p class="authors">Hillary Chang Ethan Chen Peter Le</p>
       <p class="intro">We compared Similarity-Distance-Magnitude (SDM) with confidence and distance baselines on CIFAR-100, corrupted images, and out-of-distribution inputs. SDM selected highly accurate predictions, but often rejected many correct ones. We examined how coverage—the fraction of inputs accepted—changes with the classes selected and the strength of corruption.</p>
     </header>
 
@@ -34,7 +33,6 @@
             <noscript><p>The alpha selector requires JavaScript. The table above shows the primary α ≥ 0.95 results.</p></noscript>
           </div>
 
-      <p class="source-line"><a href="assets/class_selection_variability.png">Original figure</a> · <a href="assets/random_summary.csv">Data</a></p>
     </section>
 
     <section class="result-section">
@@ -46,7 +44,7 @@
     <section class="result-section">
       <h2>Corruption reduces coverage</h2>
       <p>Under severity-5 Gaussian noise, the original ten-class model had 60.2% overall accuracy. At α ≥ 0.55, it accepted 52 of 1,000 images with one error: 98.1% accepted accuracy at 5.2% coverage.</p>
-      <figure><a href="assets/severity_tradeoff_presentation.png"><img src="assets/severity_tradeoff_presentation.png" alt="Accepted accuracy and coverage across five severities of Gaussian noise, JPEG compression, and motion blur." loading="lazy" width="3814" height="2170"></a><figcaption>Native SDM predictions, selection seed 2028. Policies were fitted on clean calibration data and held fixed. Top: accepted accuracy and overall accuracy without abstention (dashed black). Bottom: coverage. <a href="assets/severity_1to5_all_alpha_metrics.csv">Data</a></figcaption></figure>
+      <figure><a href="assets/severity_tradeoff_presentation.png"><img src="assets/severity_tradeoff_presentation.png" alt="Accepted accuracy and coverage across five severities of Gaussian noise, JPEG compression, and motion blur." loading="lazy" width="3814" height="2170"></a><figcaption>Native SDM predictions, selection seed 2028. Policies were fitted on clean calibration data and held fixed. Top: accepted accuracy and overall accuracy without abstention (dashed black). Bottom: coverage.</figcaption></figure>
     </section>
 
     <section id="comparison" class="result-section">
@@ -56,7 +54,7 @@
       <p>We did not find a consistent advantage for SDM over simpler methods. Class-specific similarity cutoffs and alternative calibration rules remain proposals to test.</p>
     </section>
     <section id="full-report" class="inline-report" aria-labelledby="full-report-title">
-      <div class="report-section-header"><h2 id="full-report-title">Full report</h2><a href="assets/final-report.pdf">Download PDF</a></div>
+      <div class="report-section-header"><h2 id="full-report-title">Full report</h2></div>
       <nav class="report-contents" aria-label="Report sections"><a href="#abstract">Abstract</a><a href="#design">Methods</a><a href="#baseline-results">Baseline results</a><a href="#calibration">Calibration</a><a href="#discussion">Discussion</a><a href="#references">References</a></nav>
       <article class="report-body">
       <section id="abstract"><h2>Abstract</h2>
@@ -132,11 +130,10 @@
           <li>Netzer, Y., et al. (2011). <a href="http://ufldl.stanford.edu/housenumbers/">Reading Digits in Natural Images with Unsupervised Feature Learning; SVHN dataset</a>.</li>
           <li>Liu, Z., et al. (2022). <a href="https://arxiv.org/abs/2201.03545">A ConvNet for the 2020s</a>.</li>
         </ol>
-        <p class="quiet-note">The final notebook preserves saved outputs; Section 14.15 was reconstructed from executed cells and shared results. It was not rerun end to end in a fresh runtime. The website is a presentation of saved research, not a live inference or calibration service.</p>
+        
       </section>
       </article>
     </section>
-    <footer id="resources" class="project-footer"><a href="assets/final-report.pdf">Report PDF</a><a href="assets/per_class_alpha_grouped_bars.png">Per-class acceptance</a></footer>
   </main>
 </body>
 </html>
