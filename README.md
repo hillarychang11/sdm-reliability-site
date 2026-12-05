@@ -4,8 +4,8 @@ Project website for the Fall 2026 capstone by Ethan Chen, Hillary Chang, and Pet
 
 ## Files
 
-- `index.html`: project overview and research findings
-- `report.html`: full report
+- `index.html`: project overview, research findings, and full report
+- `report.html`: standalone copy of the report
 - `styles.css`: shared responsive styles
 - `app.js`: alpha selector and class-selection chart
 - `assets/`: report PDF, original figures, and selected data exports
