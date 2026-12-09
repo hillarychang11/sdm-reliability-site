@@ -18,4 +18,6 @@ GitHub Pages publishes the `main` branch from its root folder. `.nojekyll` keeps
 
 Figures and results come from research commit `39ba90e` of [sdm-cifar100-reliability](https://github.com/hillarychang11/sdm-cifar100-reliability). Paths to local training artifacts were removed from the public run inventory; numerical results are unchanged. The separate two-seed, full-100-class baseline results are labeled and are not pooled with the ten-class SDM comparison.
 
-The chart controls change which saved results are displayed. It does not fit a model or calibrate new thresholds. Proposed interventions are future work, not validated improvements.
+The chart controls display saved results; they do not fit models or calibrate thresholds. Proposed interventions are future work, not validated improvements.
+
+The on-page report follows the revised paper supplied December 9, 2026. `assets/final-report.pdf` is the supplied PDF, unchanged.
