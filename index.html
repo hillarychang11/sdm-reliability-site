@@ -43,8 +43,15 @@
 
     <section class="result-section">
       <h2>Corruption reduces coverage</h2>
-      <p>Under severity-5 Gaussian noise, the original ten-class model had 60.2% overall accuracy. At α ≥ 0.55, it accepted 52 of 1,000 images with one error: 98.1% accepted accuracy at 5.2% coverage.</p>
-      <figure><a href="assets/severity_tradeoff_presentation.png"><img src="assets/severity_tradeoff_presentation.png" alt="Accepted accuracy and coverage across five severities of Gaussian noise, JPEG compression, and motion blur." loading="lazy" width="3814" height="2170"></a><figcaption>Native SDM predictions, selection seed 2028. Policies were fitted on clean calibration data and held fixed. Top: accepted accuracy and overall accuracy without abstention (dashed black). Bottom: coverage.</figcaption></figure>
+      <p>For the original ten-class model, corruption reduced coverage more than accepted accuracy.</p>
+      <figure id="corruption-explorer">
+        <div class="corruption-controls" role="group" aria-label="Corruption type"><div class="segmented-control"><button type="button" data-corruption="gaussian_noise" aria-pressed="true">Gaussian noise</button><button type="button" data-corruption="jpeg_compression" aria-pressed="false">JPEG compression</button><button type="button" data-corruption="motion_blur" aria-pressed="false">Motion blur</button></div></div>
+        <div class="corruption-charts"><div><h3>Accepted accuracy</h3><div id="corruption-accuracy-chart" class="chart-host"></div></div><div><h3>Coverage</h3><div id="corruption-coverage-chart" class="chart-host"></div></div></div>
+        <div class="corruption-key" aria-label="Chart legend"><span style="--curve:#225b85">α ≥ 0.55</span><span style="--curve:#ac662a">α ≥ 0.60</span><span style="--curve:#38845e">α ≥ 0.80</span><span class="overall-key" style="--curve:#37424b">Overall accuracy</span></div>
+        <p id="corruption-summary" class="chart-summary" aria-live="polite">At severity-5 Gaussian noise and α ≥ 0.55, overall accuracy was 60.2%, accepted accuracy was 98.1%, and coverage was 5.2% (52/1,000 images; one accepted error).</p>
+        <noscript><img src="assets/severity_tradeoff_presentation.png" alt="Accepted accuracy and coverage across five severities of Gaussian noise, JPEG compression, and motion blur." width="3814" height="2170"></noscript>
+        <figcaption>Native SDM predictions, selection seed 2028. Policies were fitted on clean calibration data and held fixed. The dashed line shows accuracy without abstention.</figcaption>
+      </figure>
     </section>
 
     <section id="comparison" class="result-section">
@@ -121,7 +128,6 @@
       </section>
       <section id="references"><h2>References and result sources</h2>
         <ol>
-          <li>Chen, E., Chang, H., and Le, P. (2026). <a href="https://github.com/hillarychang11/sdm-cifar100-reliability">SDM CIFAR-100 reliability research repository</a>. Final notebook: <code>notebooks/SDM_dataexplore_ethan_final.ipynb</code>, Sections 14.12–14.15 and 15. Repository access may be required.</li>
           <li>Final class-selection export: <code>section_14_15_final.zip</code>. This website provides its <a href="assets/FINAL_RESEARCH_HANDOFF.md">research handoff</a>, <a href="assets/random_summary.csv">summary table</a>, and <a href="assets/random_runs.csv">run inventory</a>. Calibration-stability and corruption-severity bundles supply the additional figures and tables. Selected files are reproduced from research commit <code>39ba90e</code>.</li>
           <li>Two-seed ConvNeXt baseline exports: <a href="assets/baseline_metrics.csv">metrics</a>, <a href="assets/baseline_ood_metrics.csv">OOD results</a>, and <a href="assets/baseline_corruption_accuracy.csv">corruption accuracy</a>. These concern the independent full-100-class study.</li>
           <li>ReexpressAI. <a href="https://github.com/ReexpressAI/reexpress_sdm/tree/v0.4.8">Reexpress SDM SDK, version 0.4.8</a>. Versioned mathematical and calibration implementations are linked in the analysis above.</li>
